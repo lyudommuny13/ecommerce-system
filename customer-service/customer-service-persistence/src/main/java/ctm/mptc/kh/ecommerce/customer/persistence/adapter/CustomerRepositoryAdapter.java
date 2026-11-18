@@ -9,12 +9,14 @@ import ctm.mptc.kh.ecommerce.customer.persistence.mapper.CustomerPersistenceMapp
 import ctm.mptc.kh.ecommerce.customer.persistence.repository.CustomerJpaRepository;
 import ctm.mptc.kh.ecommerce.domain.valueobject.CustomerId;
 import lombok.RequiredArgsConstructor;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Repository;
 
 import java.util.Optional;
+import java.util.UUID;
 
 @RequiredArgsConstructor
 @Repository
@@ -22,6 +24,7 @@ public class CustomerRepositoryAdapter implements CustomerRepository {
     private final CustomerJpaRepository customerJpaRepository;
     private final CustomerPersistenceMapper customerPersistenceMapper;
 
+    @Cacheable(key = "'allCustomers'", cacheNames = "customer")
     @Override
     public PageResponse<CustomerResult> findAll(int page, int size) {
         Pageable pageable = PageRequest.of(page, size);
@@ -58,5 +61,12 @@ public class CustomerRepositoryAdapter implements CustomerRepository {
     @Override
     public boolean existsByEmail(String email) {
         return customerJpaRepository.existsByEmail(email);
+    }
+
+    @Cacheable(cacheNames = "customer", key = "'#customerId.value'")
+    @Override
+    public Optional<CustomerResult> findByIdWithCache(CustomerId customerId) {
+        return customerJpaRepository.findById(customerId.value())
+                .map(customerPersistenceMapper::customerEntityToCustomerResult);
     }
 }

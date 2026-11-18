@@ -34,8 +34,9 @@ public class CustomerQueryController {
     }
 
     @GetMapping("/{customerId}")
-    public CustomerResponse getById(@PathVariable UUID customerId) {
-        return customerWebMapper.toCustomerResponse(getCustomerByIdUseCase.execute(customerId));
+    public CustomerResponse findByIdWithCache(@PathVariable UUID customerId) {
+        CustomerResult customerResult = getCustomerByIdUseCase.execute(customerId);
+        return customerWebMapper.toCustomerResponse(customerResult);
     }
 
     @GetMapping("/check-user/{userId}")

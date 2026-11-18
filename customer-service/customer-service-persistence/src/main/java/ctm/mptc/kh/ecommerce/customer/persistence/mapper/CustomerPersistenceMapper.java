@@ -27,4 +27,6 @@ public interface CustomerPersistenceMapper {
     }
 
     CustomerResult toCustomerResult(CustomerEntity customerEntity);
+
+    CustomerResult customerEntityToCustomerResult(CustomerEntity customerEntity);
 }

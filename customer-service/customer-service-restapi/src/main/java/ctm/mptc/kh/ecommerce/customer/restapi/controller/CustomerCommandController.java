@@ -24,6 +24,7 @@ public class CustomerCommandController {
     private final CreateCustomerUseCase createCustomerUseCase;
     private final UpdateCustomerUseCase updateCustomerUseCase;
     private final DeactivateCustomerUseCase deactivateCustomerUseCase;
+    private final DeleteCustomerUseCase deleteCustomerUseCase;
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
@@ -45,5 +46,12 @@ public class CustomerCommandController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deactivateCustomer(@PathVariable UUID customerId){
         deactivateCustomerUseCase.execute(new DeactivateCustomerCommand(customerId));
+    }
+
+
+    @DeleteMapping("/{customerId}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deleteCustomerById(@PathVariable UUID customerId){
+        deleteCustomerUseCase.execute(new DeleteCustomerCommand(customerId));
     }
 }
