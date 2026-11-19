@@ -3,6 +3,7 @@ package ctm.mptc.kh.ecommerce.customer.restapi.controller;
 import ctm.mptc.kh.ecommerce.customer.domain.dto.*;
 import ctm.mptc.kh.ecommerce.customer.domain.usecase.CreateCustomerUseCase;
 import ctm.mptc.kh.ecommerce.customer.domain.usecase.DeactivateCustomerUseCase;
+import ctm.mptc.kh.ecommerce.customer.domain.usecase.DeleteCustomerUseCase;
 import ctm.mptc.kh.ecommerce.customer.domain.usecase.UpdateCustomerUseCase;
 import ctm.mptc.kh.ecommerce.customer.restapi.dto.CustomerCreateRequest;
 import ctm.mptc.kh.ecommerce.customer.restapi.dto.CustomerCreateResponse;

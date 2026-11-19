@@ -1,10 +1,13 @@
 package ctm.mptc.kh.ecommerce.customer.domain.dto;
 
+import java.util.UUID;
+
 public record CreateCustomerCommand(
-    String userId,
-    String username,
-    String familyName,
-    String givenName,
-    String email,
-    String phoneNumber
+        String userId,
+        UUID customerId,
+        String username,
+        String familyName,
+        String givenName,
+        String email,
+        String phoneNumber
 ){}

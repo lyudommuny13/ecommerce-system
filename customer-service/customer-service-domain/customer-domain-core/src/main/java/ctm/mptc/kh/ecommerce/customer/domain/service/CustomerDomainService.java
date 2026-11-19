@@ -10,8 +10,7 @@ import ctm.mptc.kh.ecommerce.domain.valueobject.PhoneNumber;
 public interface CustomerDomainService {
     CustomerCreatedEvent validateAndInitiateCustomer(Customer customer);
 
-    CustomerUpdatedEvent updateCustomer(Customer customer, String familyName, String givenName,
-                                        Email email, PhoneNumber phoneNumber);
+    CustomerUpdatedEvent updateCustomer(Customer customer);
 
     CustomerDeactivatedEvent deactivateCustomer(Customer customer);
 }
