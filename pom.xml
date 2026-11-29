@@ -25,6 +25,7 @@
         <module>payment-service</module>
         <module>gateway-service</module>
         <module>user-service</module>
+        <module>notification-service</module>
     </modules>
 
     <properties>
