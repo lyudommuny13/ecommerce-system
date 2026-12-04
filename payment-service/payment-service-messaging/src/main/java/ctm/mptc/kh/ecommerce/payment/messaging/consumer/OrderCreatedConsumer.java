@@ -22,8 +22,9 @@ public class OrderCreatedConsumer extends RocketMQConsumer<PaymentRequestModel> 
 
     @Override
     protected void handle(Message<PaymentRequestModel> message) {
-        log.info("Received orderEvent: {}",
-                message.getPayload()
+        log.info("Payment received orderEvent: {} = {}",
+                message.getPayload().orderId(),
+                message.getPayload().customerId()
         );
     }
 }

@@ -1,10 +1,10 @@
 package ctm.mptc.kh.ecommerce.payment.domain.entity;
 
 import ctm.mptc.kh.ecommerce.domain.entity.BaseEntity;
-import ctm.mptc.kh.ecommerce.domain.valueobject.CreditHistoryId;
 import ctm.mptc.kh.ecommerce.domain.valueobject.CustomerId;
 import ctm.mptc.kh.ecommerce.domain.valueobject.Money;
-import ctm.mptc.kh.ecommerce.domain.valueobject.TransactionType;
+import ctm.mptc.kh.ecommerce.payment.domain.valueobject.CreditHistoryId;
+import ctm.mptc.kh.ecommerce.payment.domain.valueobject.TransactionType;
 
 public class CreditHistory extends BaseEntity<CreditHistoryId> {
     private final CustomerId customerId;
@@ -12,10 +12,14 @@ public class CreditHistory extends BaseEntity<CreditHistoryId> {
     private final TransactionType transactionType;
 
     private CreditHistory(Builder builder) {
-       super.setId(builder.id);
+        setId(builder.creditHistoryId);
         customerId = builder.customerId;
         amount = builder.amount;
         transactionType = builder.transactionType;
+    }
+
+    public static Builder builder() {
+        return new Builder();
     }
 
     public CustomerId getCustomerId() {
@@ -30,12 +34,8 @@ public class CreditHistory extends BaseEntity<CreditHistoryId> {
         return transactionType;
     }
 
-    public static Builder builder() {
-        return new Builder();
-    }
-
     public static final class Builder {
-        private CreditHistoryId id;
+        private CreditHistoryId creditHistoryId;
         private CustomerId customerId;
         private Money amount;
         private TransactionType transactionType;
@@ -43,8 +43,8 @@ public class CreditHistory extends BaseEntity<CreditHistoryId> {
         private Builder() {
         }
 
-        public Builder id(CreditHistoryId val) {
-            id = val;
+        public Builder creditHistoryId(CreditHistoryId val) {
+            creditHistoryId = val;
             return this;
         }
 

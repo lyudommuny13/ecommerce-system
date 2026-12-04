@@ -2,10 +2,10 @@ package ctm.mptc.kh.ecommerce.payment.domain.entity;
 
 import ctm.mptc.kh.ecommerce.domain.entity.BaseEntity;
 import ctm.mptc.kh.ecommerce.domain.valueobject.*;
-import ctm.mptc.kh.ecommerce.payment.domain.exception.PaymentDomainException;
 
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
+import java.util.List;
 import java.util.UUID;
 
 public class Payment extends BaseEntity<PaymentId> {
@@ -16,8 +16,23 @@ public class Payment extends BaseEntity<PaymentId> {
     private PaymentStatus paymentStatus;
     private ZonedDateTime createdAt;
 
+    public void initializePayment() {
+        setId(new PaymentId(UUID.randomUUID()));
+        createdAt = ZonedDateTime.now(ZoneId.of("UTC"));
+    }
+
+    public void validatePayment(List<String> failureMessages) {
+        if (price == null || !price.isGreaterThanZero()) {
+            failureMessages.add("Total price must be greater than zero!");
+        }
+    }
+
+    public void updateStatus(PaymentStatus paymentStatus) {
+        this.paymentStatus = paymentStatus;
+    }
+
     private Payment(Builder builder) {
-        super.setId(builder.id);
+        setId(builder.paymentId);
         orderId = builder.orderId;
         customerId = builder.customerId;
         price = builder.price;
@@ -25,33 +40,10 @@ public class Payment extends BaseEntity<PaymentId> {
         createdAt = builder.createdAt;
     }
 
-    public void validatePayment() {
-        if (orderId == null || customerId == null) {
-            throw new PaymentDomainException("Order id and customer id must be present for a payment");
-        }
-
-        if (price == null || !price.isGreaterThanZero()) {
-            throw new PaymentDomainException("Payment price must be greater than zero");
-        }
+    public static Builder builder() {
+        return new Builder();
     }
 
-    public void initializePayment() {
-        if (super.getId() != null || paymentStatus != null) {
-            throw new PaymentDomainException("Payment is not in correct status for initialization");
-        }
-
-        setId(new PaymentId(UUID.randomUUID()));
-        createdAt = ZonedDateTime.now(ZoneId.of("UTC"));
-        paymentStatus = PaymentStatus.PENDING;
-    }
-
-    public void updateStatus(PaymentStatus newPaymentStatus) {
-        if (paymentStatus != PaymentStatus.PENDING) {
-            throw new PaymentDomainException("Payment is not in correct state for status update");
-        }
-
-        paymentStatus = newPaymentStatus;
-    }
 
     public OrderId getOrderId() {
         return orderId;
@@ -73,12 +65,8 @@ public class Payment extends BaseEntity<PaymentId> {
         return createdAt;
     }
 
-    public static Builder builder() {
-        return new Builder();
-    }
-
     public static final class Builder {
-        private PaymentId id;
+        private PaymentId paymentId;
         private OrderId orderId;
         private CustomerId customerId;
         private Money price;
@@ -88,8 +76,8 @@ public class Payment extends BaseEntity<PaymentId> {
         private Builder() {
         }
 
-        public Builder id(PaymentId val) {
-            id = val;
+        public Builder paymentId(PaymentId val) {
+            paymentId = val;
             return this;
         }
 

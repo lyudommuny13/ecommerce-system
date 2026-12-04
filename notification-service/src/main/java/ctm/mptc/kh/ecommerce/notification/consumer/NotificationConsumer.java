@@ -9,13 +9,13 @@ import org.springframework.stereotype.Component;
 @Slf4j
 @Component
 @RocketMQMessageListener(
-        topic = "ecommerce_notification",
+        topic = "ecommerce_order",
         consumerGroup = "${spring.application.name}"
 )
 public class NotificationConsumer implements RocketMQListener<NotificationDto> {
 
     @Override
     public void onMessage(NotificationDto message) {
-        log.info("Received message: {} = {}", message.getKey(), message.getMessage());
+        log.info("Notification received message");
     }
 }
