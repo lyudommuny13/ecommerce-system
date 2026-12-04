@@ -11,6 +11,7 @@
 
     <artifactId>payment-service-main</artifactId>
     <dependencies>
+
         <dependency>
             <groupId>org.springdoc</groupId>
             <artifactId>springdoc-openapi-starter-webmvc-api</artifactId>
@@ -23,6 +24,10 @@
         <dependency>
             <groupId>ctm.mptc.kh</groupId>
             <artifactId>payment-domain-core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>ctm.mptc.kh</groupId>
+            <artifactId>payment-service-messaging</artifactId>
         </dependency>
         <dependency>
             <groupId>ctm.mptc.kh</groupId>

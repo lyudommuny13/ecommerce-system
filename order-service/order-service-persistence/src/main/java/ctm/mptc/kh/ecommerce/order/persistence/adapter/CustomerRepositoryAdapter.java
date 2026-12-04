@@ -1,9 +1,8 @@
 package ctm.mptc.kh.ecommerce.order.persistence.adapter;
 
 import ctm.mptc.kh.ecommerce.order.domain.entity.Customer;
-import ctm.mptc.kh.ecommerce.order.domain.port.output.CustomerRepository;
+import ctm.mptc.kh.ecommerce.order.domain.port.output.repository.CustomerRepository;
 import ctm.mptc.kh.ecommerce.order.persistence.mapper.CustomerPersistenceMapper;
-import ctm.mptc.kh.ecommerce.order.persistence.mapper.OrderPersistenceMapper;
 import ctm.mptc.kh.ecommerce.order.persistence.repository.CustomerJpaRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;

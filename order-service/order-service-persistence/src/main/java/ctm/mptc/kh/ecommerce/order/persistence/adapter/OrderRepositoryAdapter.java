@@ -1,7 +1,7 @@
 package ctm.mptc.kh.ecommerce.order.persistence.adapter;
 
 import ctm.mptc.kh.ecommerce.order.domain.entity.Order;
-import ctm.mptc.kh.ecommerce.order.domain.port.output.OrderRepository;
+import ctm.mptc.kh.ecommerce.order.domain.port.output.repository.OrderRepository;
 import ctm.mptc.kh.ecommerce.order.persistence.entity.OrderEntity;
 import ctm.mptc.kh.ecommerce.order.persistence.mapper.OrderPersistenceMapper;
 import ctm.mptc.kh.ecommerce.order.persistence.repository.OrderJpaRepository;
