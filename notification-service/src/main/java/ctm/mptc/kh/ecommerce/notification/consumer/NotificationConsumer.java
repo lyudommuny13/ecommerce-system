@@ -1,10 +1,12 @@
 package ctm.mptc.kh.ecommerce.notification.consumer;
 
-import ctm.mptc.kh.ecommerce.notification.dto.NotificationDto;
+import ctm.mptc.kh.ecommerce.rocketmq.consumer.RocketMQConsumer;
+import ctm.mptc.kh.ecommerce.rocketmq.model.PaymentRequestModel;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.rocketmq.spring.annotation.RocketMQMessageListener;
-import org.apache.rocketmq.spring.core.RocketMQListener;
+import org.springframework.messaging.Message;
 import org.springframework.stereotype.Component;
+import tools.jackson.databind.json.JsonMapper;
 
 @Slf4j
 @Component
@@ -12,10 +14,14 @@ import org.springframework.stereotype.Component;
         topic = "ecommerce_order",
         consumerGroup = "${spring.application.name}"
 )
-public class NotificationConsumer implements RocketMQListener<NotificationDto> {
+public class NotificationConsumer extends RocketMQConsumer<PaymentRequestModel> {
+
+    protected NotificationConsumer(JsonMapper jsonMapper) {
+        super(jsonMapper);
+    }
 
     @Override
-    public void onMessage(NotificationDto message) {
-        log.info("Notification received message");
+    protected void handle(Message<PaymentRequestModel> message) {
+        log.info("Notification received: {}", message.getPayload().orderId());
     }
 }

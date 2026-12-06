@@ -2,9 +2,13 @@ package ctm.mptc.kh.ecommerce.rocketmq.model;
 
 import lombok.Builder;
 
+import java.math.BigDecimal;
+
 @Builder
 public record PaymentRequestModel(
         String orderId,
-        String customerId
+        String customerId,
+        BigDecimal price,
+        PaymentOrderStatus paymentOrderStatus
 ) {
 }

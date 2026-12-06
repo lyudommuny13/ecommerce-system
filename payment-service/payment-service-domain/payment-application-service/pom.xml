@@ -31,6 +31,10 @@
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-json</artifactId>
         </dependency>
+        <dependency>
+            <groupId>ctm.mptc.kh</groupId>
+            <artifactId>common-rocketmq</artifactId>
+        </dependency>
     </dependencies>
 
 </project>
