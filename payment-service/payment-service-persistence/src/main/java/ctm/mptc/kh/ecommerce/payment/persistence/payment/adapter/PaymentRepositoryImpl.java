@@ -18,7 +18,7 @@ public class PaymentRepositoryImpl implements PaymentRepository {
     private final PaymentPersistenceMapper paymentPersistenceMapper;
 
     @Override
-    public Payment savePayment(Payment payment) {
+    public Payment save(Payment payment) {
         return null;
     }
 

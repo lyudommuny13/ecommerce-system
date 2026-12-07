@@ -5,7 +5,7 @@ import ctm.mptc.kh.ecommerce.payment.domain.entity.CreditEntry;
 
 import java.util.Optional;
 
-public interface CreditEntityRepository {
+public interface CreditEntryRepository {
     Optional<CreditEntry> findByCustomerId(CustomerId customerId);
 
     CreditEntry save(CreditEntry creditEntry);

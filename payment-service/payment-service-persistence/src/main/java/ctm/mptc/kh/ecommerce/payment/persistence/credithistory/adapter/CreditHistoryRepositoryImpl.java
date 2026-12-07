@@ -6,11 +6,13 @@ import ctm.mptc.kh.ecommerce.payment.domain.port.output.repository.CreditHistory
 import ctm.mptc.kh.ecommerce.payment.persistence.credithistory.entity.CreditHistoryEntity;
 import ctm.mptc.kh.ecommerce.payment.persistence.credithistory.mapper.CreditHistoryPersistenceMapper;
 import ctm.mptc.kh.ecommerce.payment.persistence.credithistory.repository.CreditHistoryJpaRepository;
+import org.springframework.stereotype.Component;
 
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
+@Component
 public class CreditHistoryRepositoryImpl implements CreditHistoryRepository {
     private final CreditHistoryJpaRepository creditHistoryJpaRepository;
     private final CreditHistoryPersistenceMapper creditHistoryPersistenceMapper;
