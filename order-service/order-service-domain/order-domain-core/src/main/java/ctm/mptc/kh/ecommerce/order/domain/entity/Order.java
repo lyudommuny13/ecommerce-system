@@ -4,6 +4,7 @@ import ctm.mptc.kh.ecommerce.domain.entity.AggregateRoot;
 import ctm.mptc.kh.ecommerce.domain.valueobject.*;
 import ctm.mptc.kh.ecommerce.order.domain.exception.OrderDomainException;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
@@ -59,7 +60,7 @@ public class Order extends AggregateRoot<OrderId> {
         items = builder.items;
         trackingId = builder.trackingId;
         orderStatus = builder.orderStatus;
-        failureMessages = builder.failureMessages;
+        failureMessages = builder.failureMessages == null ? null : new ArrayList<>(builder.failureMessages);
     }
 
     public static Builder builder() {
@@ -159,7 +160,7 @@ public class Order extends AggregateRoot<OrderId> {
         }
 
         if (this.failureMessages == null) {
-            this.failureMessages = failureMessages;
+            this.failureMessages = failureMessages == null ? null : new ArrayList<>(failureMessages);
         }
     };
 
