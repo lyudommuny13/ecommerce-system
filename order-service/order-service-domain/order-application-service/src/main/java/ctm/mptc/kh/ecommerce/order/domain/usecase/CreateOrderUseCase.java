@@ -29,26 +29,27 @@ public class CreateOrderUseCase {
 
     private final OrderDomainService orderDomainService;
     private final OrderDomainMapper orderDomainMapper;
-    private final OrderCreatedMessagePublisher orderCreatedMessagePublisher;
 
     private final OrderRepository orderRepository;
     private final CustomerRepository customerRepository;
     private final BusinessRepository businessRepository;
 
-//    @Transactional
+    private final OrderCreatedMessagePublisher orderCreatedMessagePublisher;
+
+    //@Transactional
     public CreateOrderResult execute(CreateOrderCommand createOrderCommand) {
+        log.info("executing CreateOrderUseCase: {}", createOrderCommand);
+
         // Validate customer
         customerRepository.findCustomer(createOrderCommand.customerId())
                 .orElseThrow(() -> new OrderDomainException("Could not find customer with ID: " + createOrderCommand.customerId()));
 
         // Validate business
-        List<Product> products = createOrderCommand.items()
-                .stream()
+        List<Product> products = createOrderCommand.items().stream()
                 .map(commandOrderItem -> Product.builder()
                         .id(new ProductId(commandOrderItem.productId()))
                         .price(new Money(commandOrderItem.price()))
-                        .build()
-                )
+                        .build())
                 .toList();
 
         Business business = Business.builder()
@@ -57,20 +58,27 @@ public class CreateOrderUseCase {
                 .build();
 
         business = businessRepository.findBusiness(business)
-                .orElseThrow(() -> new OrderDomainException("could not find business with ID: " + createOrderCommand.businessId()));
+                .orElseThrow(() -> new OrderDomainException("Could not find business with ID: " + createOrderCommand.businessId()));
 
-        // Invoke Order Domain Logic
+        log.info("Found business: {}", business);
+
+        // Invoke order domain logic
+        log.info("Invoke order domain logic: {}", createOrderCommand);
         Order order = orderDomainMapper.createOrderCommandToOrder(createOrderCommand);
+        log.info("Order price: {}", order.getPrice().getAmount());
+        log.info("Order street address: {}", order.getDeliveryAddress().street());
         OrderCreatedEvent orderCreatedEvent = orderDomainService.validateAndInitiateOrder(order, business);
+        log.info("Order created event: {}", orderCreatedEvent.getOrder().getId());
 
-        // Save Order into Database
-        Order saveOrder = orderRepository.saveOrder(order);
-        if (saveOrder == null) {
-            throw new OrderDomainException("Could not save order into database");
+        // Save order into database
+        Order savedOrder = orderRepository.saveOrder(order);
+        if (savedOrder == null) {
+            throw  new OrderDomainException("Could not save order into database");
         }
 
+        // Publish order created event
         orderCreatedMessagePublisher.publish(orderCreatedEvent);
 
-        return new CreateOrderResult(saveOrder.getId().value());
+        return new CreateOrderResult(savedOrder.getId().value());
     }
 }

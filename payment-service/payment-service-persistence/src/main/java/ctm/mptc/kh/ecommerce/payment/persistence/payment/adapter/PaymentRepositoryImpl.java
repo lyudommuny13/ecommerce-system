@@ -19,11 +19,14 @@ public class PaymentRepositoryImpl implements PaymentRepository {
 
     @Override
     public Payment save(Payment payment) {
-        return null;
+        return paymentPersistenceMapper
+                .paymentEntityToPayment(paymentJpaRepository
+                        .save(paymentPersistenceMapper.paymentToPaymentEntity(payment)));
     }
 
     @Override
     public Optional<Payment> findByOrderId(UUID orderId) {
-        return Optional.empty();
+        return paymentJpaRepository.findByOrderId(orderId)
+                .map(paymentPersistenceMapper::paymentEntityToPayment);
     }
 }

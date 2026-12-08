@@ -7,11 +7,13 @@ import ctm.mptc.kh.ecommerce.payment.domain.entity.Payment;
 import ctm.mptc.kh.ecommerce.payment.domain.event.PaymentCancelledEvent;
 import ctm.mptc.kh.ecommerce.payment.domain.event.PaymentCompletedEvent;
 import ctm.mptc.kh.ecommerce.payment.domain.event.PaymentEvent;
+import ctm.mptc.kh.ecommerce.payment.domain.event.PaymentFailedEvent;
 import ctm.mptc.kh.ecommerce.payment.domain.exception.PaymentDomainException;
 import ctm.mptc.kh.ecommerce.payment.domain.mapper.PaymentDomainMapper;
 import ctm.mptc.kh.ecommerce.payment.domain.port.input.message.PaymentRequestMessageListener;
 import ctm.mptc.kh.ecommerce.payment.domain.port.output.message.PaymentCancelledMessagePublisher;
 import ctm.mptc.kh.ecommerce.payment.domain.port.output.message.PaymentCompletedMessagePublisher;
+import ctm.mptc.kh.ecommerce.payment.domain.port.output.message.PaymentFailedMessagePublisher;
 import ctm.mptc.kh.ecommerce.payment.domain.port.output.repository.CreditEntryRepository;
 import ctm.mptc.kh.ecommerce.payment.domain.port.output.repository.CreditHistoryRepository;
 import ctm.mptc.kh.ecommerce.payment.domain.port.output.repository.PaymentRepository;
@@ -35,6 +37,7 @@ public class PaymentUseCase implements PaymentRequestMessageListener {
     private final PaymentRepository paymentRepository;
     private final PaymentCompletedMessagePublisher paymentCompletedMessagePublisher;
     private final PaymentCancelledMessagePublisher paymentCancelledMessagePublisher;
+    private final PaymentFailedMessagePublisher paymentFailedMessagePublisher;
 
     @Override
     public void completePayment(CreatePaymentCommand createPaymentCommand) {
@@ -65,7 +68,13 @@ public class PaymentUseCase implements PaymentRequestMessageListener {
         }
 
         // start publishing event into message broker
-        paymentCompletedMessagePublisher.publish((PaymentCompletedEvent) paymentEvent);
+        if (paymentEvent instanceof PaymentCompletedEvent completedEvent) {
+            paymentCompletedMessagePublisher.publish(completedEvent);
+        } else if (paymentEvent instanceof PaymentFailedEvent failedEvent) {
+            paymentFailedMessagePublisher.publish(failedEvent);
+        } else {
+            throw new PaymentDomainException("Unexpected payment initiation event: " + paymentEvent);
+        }
     }
 
     @Override
@@ -94,6 +103,12 @@ public class PaymentUseCase implements PaymentRequestMessageListener {
         }
 
         // start publishing event into message broker
-        paymentCancelledMessagePublisher.publish((PaymentCancelledEvent) paymentEvent);
+        if (paymentEvent instanceof PaymentCancelledEvent cancelledEvent) {
+            paymentCancelledMessagePublisher.publish(cancelledEvent);
+        } else if (paymentEvent instanceof PaymentFailedEvent failedEvent) {
+            paymentFailedMessagePublisher.publish(failedEvent);
+        } else {
+            throw new PaymentDomainException("Unexpected payment cancellation event: " + paymentEvent);
+        }
     }
 }
