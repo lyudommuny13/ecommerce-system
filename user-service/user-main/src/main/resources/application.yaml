@@ -1,7 +1,13 @@
 # Change payment service running port
 server:
-  port: 0
+  port: 8554
   forward-headers-strategy: framework
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
 
 spring:
   application:
