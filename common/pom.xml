@@ -20,6 +20,7 @@
         <module>common-persistence</module>
         <module>common-core</module>
         <module>common-rocketmq</module>
+        <module>common-saga</module>
     </modules>
 
 </project>

@@ -18,7 +18,22 @@
         </dependency>
         <dependency>
             <groupId>ctm.mptc.kh</groupId>
+            <artifactId>common-saga</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>ctm.mptc.kh</groupId>
             <artifactId>common-rocketmq</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.seata</groupId>
+            <artifactId>seata-spring-boot-starter</artifactId>
+            <version>2.6.0</version>
+            <exclusions>
+                <exclusion>
+                    <groupId>org.antlr</groupId>
+                    <artifactId>antlr4-runtime</artifactId>
+                </exclusion>
+            </exclusions>
         </dependency>
     </dependencies>
 

@@ -2,6 +2,7 @@ package ctm.mptc.kh.ecommerce.order.restapi.controller;
 
 import ctm.mptc.kh.ecommerce.order.domain.dto.CreateOrderCommand;
 import ctm.mptc.kh.ecommerce.order.domain.dto.CreateOrderResult;
+import ctm.mptc.kh.ecommerce.order.domain.port.input.CreateOrderInputPort;
 import ctm.mptc.kh.ecommerce.order.domain.usecase.CreateOrderUseCase;
 import ctm.mptc.kh.ecommerce.order.restapi.dto.OrderCreateRequest;
 import ctm.mptc.kh.ecommerce.order.restapi.dto.OrderCreateResponse;
@@ -19,7 +20,7 @@ import org.springframework.web.bind.annotation.*;
 public class OrderCommandController {
 
     // Declare required dependencies
-    private final CreateOrderUseCase createOrderUseCase;
+    private final CreateOrderInputPort createOrderInputPort;
     private final OrderWebMapper orderWebMapper;
 
     @ResponseStatus(HttpStatus.CREATED)
@@ -30,7 +31,7 @@ public class OrderCommandController {
         // Mapping logic
         CreateOrderCommand createOrderCommand = orderWebMapper.orderCreateRequestToCreateOrderCommand(orderCreateRequest);
         // UseCase logic
-        CreateOrderResult createOrderResult = createOrderUseCase.execute(createOrderCommand);
+        CreateOrderResult createOrderResult = createOrderInputPort.execute(createOrderCommand);
         // Mapping logic
         return orderWebMapper.createOrderResultToOrderCreateResponse(createOrderResult);
     }

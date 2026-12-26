@@ -57,3 +57,35 @@ rocketmq:
   name-server: 127.0.0.1:9876
   producer:
     group: ${spring.application.name}
+
+seata:
+  enabled: true
+  application-id: ${spring.application.name}
+  tx-service-group: order-service-tx-group
+  enable-auto-data-source-proxy: false   # Saga does not use the AT datasource proxy
+  registry:
+    type: file                           # no Seata registry: connect to the TC directly
+    file:
+      name: file.conf
+  config:
+    type: file                           # read Seata client config from this yaml
+    file:
+      name: file.conf
+  service:
+    vgroup-mapping:
+      order-service-tx-group: default
+    grouplist:
+      default: 127.0.0.1:8091            # Seata server (TC)
+  client:
+    rm:
+      saga-json-parser: fastjson
+      saga-branch-register-enable: false
+  saga:
+    enabled: false                       # engine beans are defined in saga/SeataSagaConfig.java
+
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info, prometheus

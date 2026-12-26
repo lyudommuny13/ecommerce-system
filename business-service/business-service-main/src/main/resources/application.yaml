@@ -40,3 +40,14 @@ spring:
     properties:
       hibernate:
         format_sql: true
+
+rocketmq:
+  name-server: 127.0.0.1:9876
+  producer:
+    group: ${spring.application.name}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info, prometheus

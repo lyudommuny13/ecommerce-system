@@ -1,0 +1,10 @@
+package ctm.mptc.kh.ecommerce.saga;
+
+import java.util.List;
+import java.util.UUID;
+
+public record StockSagaCommand(
+        UUID orderId,
+        UUID businessId,
+        List<StockSagaItem> items
+) {}

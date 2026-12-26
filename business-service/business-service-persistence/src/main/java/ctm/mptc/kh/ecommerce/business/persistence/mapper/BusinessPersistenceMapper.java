@@ -16,26 +16,30 @@ import java.util.UUID;
 @Mapper(componentModel = "spring")
 public interface BusinessPersistenceMapper {
     default List<UUID> businessToBusinessProducts(Business business) {
-        return business.getOrderDetail().getProducts().stream()
-                .map(product -> product.getId().value())
-                .toList();
+        return business.getOrderDetail().getProducts().stream().map(product -> product.getId().value()).toList();
     }
 
-    default Business businessEntityToBusiness(List<BusinessEntity> businessEntities) {
-        BusinessEntity businessEntity = businessEntities.stream()
-                .findFirst()
-                .orElseThrow(() -> new BusinessPersistenceException("Business could not be found"));
-
-        List<Product> products = businessEntities.stream().map(entity -> Product.builder()
+    default Product businessEntityToProduct(BusinessEntity entity) {
+        return Product.builder()
                 .id(new ProductId(entity.getProductId()))
                 .name(entity.getProductName())
                 .price(new Money(entity.getProductPrice()))
-                .available(entity.getProductAvailable())
-                .build()).toList();
+                .quantity(entity.getProductQuantity() != null ? entity.getProductQuantity() : 0)
+                .available(Boolean.TRUE.equals(entity.getProductAvailable()))
+                .build();
+    }
+
+    default Business businessEntityToBusiness(List<BusinessEntity> businessEntities) {
+        BusinessEntity businessEntity = businessEntities.stream().findFirst()
+                .orElseThrow(() -> new BusinessPersistenceException("Business could not be found"));
+
+        List<Product> products = businessEntities.stream()
+                .map(this::businessEntityToProduct)
+                .toList();
 
         return Business.builder()
                 .id(new BusinessId(businessEntity.getBusinessId()))
-                .active(businessEntity.getBusinessActive())
+                .active(Boolean.TRUE.equals(businessEntity.getBusinessActive()))
                 .orderDetail(OrderDetail.builder().products(products).build())
                 .build();
     }

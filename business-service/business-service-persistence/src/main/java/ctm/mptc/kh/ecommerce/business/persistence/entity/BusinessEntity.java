@@ -29,5 +29,6 @@ public class BusinessEntity {
 
     private String productName;
     private BigDecimal productPrice;
+    private Integer productQuantity;
     private Boolean productAvailable;
 }

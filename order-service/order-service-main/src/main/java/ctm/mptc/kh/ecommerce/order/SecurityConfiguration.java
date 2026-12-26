@@ -15,7 +15,7 @@ public class SecurityConfiguration {
     public SecurityFilterChain appFilterChain(HttpSecurity http) {
         // 1. Endpoints (secured, policy, permit)
         http.authorizeHttpRequests(endpoints -> endpoints
-                .requestMatchers("/nacos/config").permitAll()
+                .requestMatchers("/nacos/config", "/actuator/**", "/v3/api-docs/**").permitAll()
                 .anyRequest().authenticated()
         );
 

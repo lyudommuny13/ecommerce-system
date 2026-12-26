@@ -9,6 +9,12 @@ rocketmq:
   producer:
     group: ${spring.application.name}
 
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info, prometheus
+
 #  kafka:
 #    bootstrap-servers: localhost:29092,localhost:29094,localhost:29096
 #    consumer:

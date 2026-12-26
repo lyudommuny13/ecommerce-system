@@ -9,13 +9,17 @@ import ctm.mptc.kh.ecommerce.domain.valueobject.OrderId;
 public class OrderApproval extends BaseEntity<OrderApprovalId> {
     private final BusinessId businessId;
     private final OrderId orderId;
-    private final OrderApprovalStatus orderApprovalStatus;
+    private final OrderApprovalStatus approvalStatus;
 
     private OrderApproval(Builder builder) {
         super.setId(builder.id);
         businessId = builder.businessId;
         orderId = builder.orderId;
-        orderApprovalStatus = builder.orderApprovalStatus;
+        approvalStatus = builder.approvalStatus;
+    }
+
+    public static Builder builder() {
+        return new Builder();
     }
 
     public BusinessId getBusinessId() {
@@ -26,19 +30,16 @@ public class OrderApproval extends BaseEntity<OrderApprovalId> {
         return orderId;
     }
 
-    public OrderApprovalStatus getOrderApprovalStatus() {
-        return orderApprovalStatus;
+    public OrderApprovalStatus getApprovalStatus() {
+        return approvalStatus;
     }
 
-    public static Builder builder() {
-        return new Builder();
-    }
 
     public static final class Builder {
         private OrderApprovalId id;
         private BusinessId businessId;
         private OrderId orderId;
-        private OrderApprovalStatus orderApprovalStatus;
+        private OrderApprovalStatus approvalStatus;
 
         private Builder() {
         }
@@ -58,8 +59,8 @@ public class OrderApproval extends BaseEntity<OrderApprovalId> {
             return this;
         }
 
-        public Builder orderApprovalStatus(OrderApprovalStatus val) {
-            orderApprovalStatus = val;
+        public Builder approvalStatus(OrderApprovalStatus val) {
+            approvalStatus = val;
             return this;
         }
 

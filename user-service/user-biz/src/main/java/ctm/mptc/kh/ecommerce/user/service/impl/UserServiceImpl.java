@@ -112,8 +112,12 @@ public class UserServiceImpl implements UserService {
         return userMapper.toResponse(userEntity, userRepresentation);
     }
 
+
     @Override
     public UserResponse getById(String id) {
+
+        log.info("Get user by id: {}", id);
+
         UserEntity userEntity = userRepository
                 .findById(id)
                 .orElseThrow(() -> new UserNotFoundException(
@@ -127,6 +131,7 @@ public class UserServiceImpl implements UserService {
                 userRepresentation
         );
     }
+
 
     @Override
     public UserResponse getByUsername(String username) {
@@ -144,17 +149,20 @@ public class UserServiceImpl implements UserService {
         );
     }
 
+
     @Override
     public PageResponse<UserResponse> getUsersByRoleName(String roleName, Pageable pageable) {
         Slice<UserRepresentation> userRepresentationSlice = keycloakUserService.getKeycloakUsersByRoleName(roleName, pageable);
         return mergeUserEntityWithUserRepresentation(userRepresentationSlice);
     }
 
+
     @Override
     public PageResponse<UserResponse> getUsers(PageRequest pageable) {
         Slice<UserRepresentation> userRepresentationSlice = keycloakUserService.getKeycloakUsers(pageable);
         return mergeUserEntityWithUserRepresentation(userRepresentationSlice);
     }
+
 
     @Override
     public void deleteById(String id) {
@@ -167,6 +175,7 @@ public class UserServiceImpl implements UserService {
         userRepository.delete(userEntity);
         keycloakUserService.deleteKeycloakUserById(id);
     }
+
 
     private PageResponse<UserResponse> mergeUserEntityWithUserRepresentation(Slice<UserRepresentation> userRepresentationSlice) {
         List<UserResponse> userResponseList = userRepresentationSlice
