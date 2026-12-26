@@ -1,5 +1,6 @@
 package ctm.mptc.kh.ecommerce.business.domain.entity;
 
+import ctm.mptc.kh.ecommerce.business.domain.exception.BusinessDomainException;
 import ctm.mptc.kh.ecommerce.domain.entity.BaseEntity;
 import ctm.mptc.kh.ecommerce.domain.valueobject.Money;
 import ctm.mptc.kh.ecommerce.domain.valueobject.ProductId;
@@ -7,7 +8,7 @@ import ctm.mptc.kh.ecommerce.domain.valueobject.ProductId;
 public class Product extends BaseEntity<ProductId> {
     private String name;
     private Money price;
-    private final int quantity;
+    private int quantity;
     private boolean available;
 
     private Product(Builder builder) {
@@ -16,6 +17,10 @@ public class Product extends BaseEntity<ProductId> {
         price = builder.price;
         quantity = builder.quantity;
         available = builder.available;
+    }
+
+    public static Builder builder() {
+        return new Builder();
     }
 
     public String getName() {
@@ -34,8 +39,34 @@ public class Product extends BaseEntity<ProductId> {
         return available;
     }
 
-    public static Builder builder() {
-        return new Builder();
+    public void updateWithConfirmedNamePriceAndAvailability(String name, Money price, boolean available) {
+        this.name = name;
+        this.price = price;
+        this.available = available;
+    }
+
+    public void reduceStock(int requestedQuantity) {
+        if (!available) {
+            throw new BusinessDomainException("Product " + getId().value() + " is not available");
+        }
+        if (requestedQuantity <= 0) {
+            throw new BusinessDomainException("Requested quantity must be positive");
+        }
+        if (quantity < requestedQuantity) {
+            throw new BusinessDomainException(
+                    "Insufficient stock for product " + getId().value()
+                            + ": available=" + quantity + ", requested=" + requestedQuantity);
+        }
+        this.quantity -= requestedQuantity;
+        this.available = this.quantity > 0;
+    }
+
+    public void restoreStock(int restoredQuantity) {
+        if (restoredQuantity <= 0) {
+            throw new BusinessDomainException("Restored quantity must be positive");
+        }
+        this.quantity += restoredQuantity;
+        this.available = true;
     }
 
     public static final class Builder {

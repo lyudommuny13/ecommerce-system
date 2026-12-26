@@ -1,4 +1,8 @@
 package ctm.mptc.kh.ecommerce.saga;
 
-public record StockSagaItem() {
-}
+import java.util.UUID;
+
+public record StockSagaItem(
+        UUID productId,
+        Integer quantity
+) {}

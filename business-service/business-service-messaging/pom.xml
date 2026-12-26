@@ -11,10 +11,23 @@
 
     <artifactId>business-service-messaging</artifactId>
 
-    <properties>
-        <maven.compiler.source>25</maven.compiler.source>
-        <maven.compiler.target>25</maven.compiler.target>
-        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    </properties>
+    <dependencies>
+        <dependency>
+            <groupId>ctm.mptc.kh</groupId>
+            <artifactId>common-rocketmq</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>ctm.mptc.kh</groupId>
+            <artifactId>common-saga</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>ctm.mptc.kh</groupId>
+            <artifactId>business-application-service</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-tx</artifactId>
+        </dependency>
+    </dependencies>
 
 </project>

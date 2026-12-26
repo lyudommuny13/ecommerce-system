@@ -1,4 +1,4 @@
-package ctm.mptc.kh.ecommerce.gateway.config;
+package ctm.mptc.kh.ecommerce.customer.config;
 
 import io.opentelemetry.api.OpenTelemetry;
 import io.opentelemetry.instrumentation.logback.appender.v1_0.OpenTelemetryAppender;
